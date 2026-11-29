@@ -2,14 +2,13 @@ package com.platinumhen.app;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.util.Log;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
-import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.Inet4Address;
 import java.net.InetAddress;
@@ -59,12 +58,15 @@ public class MainActivity extends Activity {
                 while (running) {
                     try {
                         Socket client = serverSocket.accept();
-                        new Thread(() -> serve(client), "PlatinumHen-client").start();
+                        Thread worker = new Thread(() -> serve(client), "PlatinumHen-client");
+                        worker.setDaemon(true);
+                        worker.start();
                     } catch (Exception e) {
-                        if (running) e.printStackTrace();
+                        if (running) Log.e("PlatinumHen", "Accept failed", e);
                     }
                 }
             }, "PlatinumHen-server");
+            serverThread.setDaemon(true);
             serverThread.start();
             Toast.makeText(this, "PlatinumHen host started", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
@@ -77,35 +79,78 @@ public class MainActivity extends Activity {
     private void stopHost() {
         running = false;
         try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
-        Toast.makeText(this, "PlatinumHen host stopped", Toast.LENGTH_SHORT).show();
         refresh();
+    }
+
+    private String readLine(InputStream in) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        int previous = -1;
+        while (out.size() < 8192) {
+            int b = in.read();
+            if (b < 0) break;
+            if (previous == 13 && b == 10) {
+                byte[] bytes = out.toByteArray();
+                return new String(bytes, 0, Math.max(0, bytes.length - 1), StandardCharsets.ISO_8859_1);
+            }
+            out.write(b);
+            previous = b;
+        }
+        return out.toString(StandardCharsets.ISO_8859_1.name());
     }
 
     private void serve(Socket socket) {
         try (Socket s = socket) {
-            s.setSoTimeout(10000);
-            BufferedReader reader = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
-            String first = reader.readLine();
-            if (first == null) return;
-            String[] parts = first.split(" ");
+            s.setSoTimeout(15000);
+            InputStream in = s.getInputStream();
+            String request = readLine(in);
+            if (request == null || request.isEmpty()) return;
+            String[] parts = request.split(" ");
             String method = parts.length > 0 ? parts[0] : "GET";
-            String path = parts.length > 1 ? parts[1] : "/";
-            String line;
-            while ((line = reader.readLine()) != null && !line.isEmpty()) {}
-            if (!method.equals("GET") && !method.equals("HEAD")) {
-                writeResponse(s, 405, "text/plain", "Method Not Allowed".getBytes(StandardCharsets.UTF_8), method.equals("HEAD"));
+            String target = parts.length > 1 ? parts[1] : "/";
+            int contentLength = 0;
+            String header;
+            while ((header = readLine(in)) != null && !header.isEmpty()) {
+                int colon = header.indexOf(':');
+                if (colon > 0 && header.substring(0, colon).trim().equalsIgnoreCase("Content-Length")) {
+                    try { contentLength = Math.min(65536, Integer.parseInt(header.substring(colon + 1).trim())); }
+                    catch (NumberFormatException ignored) {}
+                }
+            }
+            String rawPath = target.split("\\?", 2)[0];
+            String path = URLDecoder.decode(rawPath, "UTF-8");
+            if (path.contains("..") || path.indexOf('\\') >= 0) {
+                writeResponse(s, 400, "text/plain", "Bad Request".getBytes(StandardCharsets.UTF_8), false);
                 return;
             }
-            path = URLDecoder.decode(path.split("\\?", 2)[0], "UTF-8");
+            if (method.equals("POST")) {
+                byte[] body = new byte[Math.max(0, contentLength)];
+                int offset = 0;
+                while (offset < body.length) {
+                    int n = in.read(body, offset, body.length - offset);
+                    if (n < 0) break;
+                    offset += n;
+                }
+                if (path.equals("/event") || path.equals("/log")) {
+                    Log.i("PlatinumHen", path + ": " + new String(body, 0, offset, StandardCharsets.UTF_8));
+                    writeResponse(s, 204, "text/plain", new byte[0], false);
+                } else {
+                    writeResponse(s, 404, "text/plain", "Not Found".getBytes(StandardCharsets.UTF_8), false);
+                }
+                return;
+            }
+            if (!method.equals("GET") && !method.equals("HEAD")) {
+                writeResponse(s, 405, "text/plain", "Method Not Allowed".getBytes(StandardCharsets.UTF_8), false);
+                return;
+            }
+            if (path.equals("/health")) {
+                writeResponse(s, 200, "text/plain", "ok".getBytes(StandardCharsets.UTF_8), method.equals("HEAD"));
+                return;
+            }
             while (path.startsWith("/")) path = path.substring(1);
             if (path.isEmpty()) path = "index.html";
-            if (path.contains("..") || path.indexOf('\\') >= 0) {
-                writeResponse(s, 400, "text/plain", "Bad Request".getBytes(StandardCharsets.UTF_8), method.equals("HEAD"));
-                return;
-            }
             byte[] body;
-            try (InputStream in = getAssets().open("www/" + path)) {
-                body = readAll(in);
+            try (InputStream asset = getAssets().open("www/" + path)) {
+                body = readAll(asset);
             } catch (Exception missing) {
                 writeResponse(s, 404, "text/plain", "Not Found".getBytes(StandardCharsets.UTF_8), method.equals("HEAD"));
                 return;
@@ -116,7 +161,7 @@ public class MainActivity extends Activity {
 
     private byte[] readAll(InputStream in) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[16384];
+        byte[] buffer = new byte[32768];
         int n;
         while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
         return out.toByteArray();
@@ -124,24 +169,27 @@ public class MainActivity extends Activity {
 
     private void writeResponse(Socket s, int code, String type, byte[] body, boolean head) throws Exception {
         OutputStream out = s.getOutputStream();
-        String reason = code == 200 ? "OK" : code == 404 ? "Not Found" : code == 405 ? "Method Not Allowed" : "Bad Request";
+        String reason = code == 200 ? "OK" : code == 204 ? "No Content" : code == 404 ? "Not Found" : code == 405 ? "Method Not Allowed" : "Bad Request";
+        boolean textual = type.startsWith("text/") || type.contains("javascript") || type.contains("json") || type.contains("xml");
+        String contentType = textual ? type + "; charset=utf-8" : type;
+        String cache = type.startsWith("image/") ? "public, max-age=604800" : "no-cache, must-revalidate";
         String headers = "HTTP/1.1 " + code + " " + reason + "\r\n" +
-                "Content-Type: " + type + "; charset=utf-8\r\n" +
+                "Content-Type: " + contentType + "\r\n" +
                 "Content-Length: " + body.length + "\r\n" +
-                "Cache-Control: " + (type.startsWith("image/") ? "public, max-age=604800" : "no-cache, must-revalidate") + "\r\n" +
+                "Cache-Control: " + cache + "\r\n" +
                 "Connection: close\r\n" +
                 "X-Content-Type-Options: nosniff\r\n\r\n";
-        out.write(headers.getBytes(StandardCharsets.UTF_8));
-        if (!head) out.write(body);
+        out.write(headers.getBytes(StandardCharsets.ISO_8859_1));
+        if (!head && code != 204) out.write(body);
         out.flush();
     }
 
     private String mime(String path) {
         String p = path.toLowerCase(Locale.ROOT);
         if (p.endsWith(".html") || p.endsWith(".htm")) return "text/html";
-        if (p.endsWith(".js")) return "text/javascript";
+        if (p.endsWith(".js") || p.endsWith(".mjs")) return "text/javascript";
         if (p.endsWith(".css")) return "text/css";
-        if (p.endsWith(".json")) return "application/json";
+        if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json";
         if (p.endsWith(".manifest") || p.endsWith(".appcache")) return "text/cache-manifest";
         if (p.endsWith(".wasm")) return "application/wasm";
         if (p.endsWith(".svg")) return "image/svg+xml";
@@ -151,7 +199,7 @@ public class MainActivity extends Activity {
         if (p.endsWith(".gif")) return "image/gif";
         if (p.endsWith(".ico")) return "image/x-icon";
         if (p.endsWith(".bin") || p.endsWith(".elf")) return "application/octet-stream";
-        if (p.endsWith(".txt")) return "text/plain";
+        if (p.endsWith(".txt") || p.endsWith(".md")) return "text/plain";
         if (p.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";
     }
@@ -180,7 +228,8 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        stopHost();
+        running = false;
+        try { if (serverSocket != null) serverSocket.close(); } catch (Exception ignored) {}
         super.onDestroy();
     }
 }
