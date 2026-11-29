@@ -44,6 +44,7 @@ jobs:
           test ! -e app/src/main/assets/www/afterglow/goldhen.bin
           grep -q 'payload=PlatinumHen.bin' app/src/main/assets/www/afterglow/launch.js
           grep -q 'PlatinumHen.bin' app/src/main/assets/www/afterglow/cache.appcache
+          sh payload/check-completeness.sh
 
       - name: Commit the verified root PlatinumHen.bin
         if: github.event_name != 'pull_request'
