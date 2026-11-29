@@ -53,6 +53,23 @@ def main() -> None:
         if src.is_file():
             shutil.copy2(src, dest / license_name)
 
+    # Rebrand the PS4 browser UI with a matching dark-violet PlatinumHen skin.
+    with (dest / "style.css").open("a", encoding="utf-8") as css_file:
+        css_file.write("\n\n" + r"""
+/* PlatinumHen violet glass theme */
+:root{--bg:#080511;--panel:#100a20;--sunk:#0b0717;--line:#34205b;--fg:#e9e2ff;--bright:#fff;--dim:#b4a2d8;--faint:#776694;--ok:#c6a0ff;--bad:#ff7fae;--warn:#ffd18a;--sans:Inter,"Segoe UI",system-ui,sans-serif;--mono:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace}
+html,body{background:radial-gradient(ellipse at 50% -18%,#482078 0%,#170d2d 38%,#080511 78%) fixed;color:var(--fg)}
+#brand{padding:15px 12px;border-bottom:1px solid #56318b;background:rgba(12,7,24,.94);box-shadow:0 8px 30px #0008}
+#brand b{color:#fff;font-size:19px;letter-spacing:.2em;text-shadow:0 0 22px #b77aff99}
+.shell{gap:26px}.panel{width:min(360px,92vw);padding:24px;border:1px solid #56318b;border-radius:18px;background:linear-gradient(145deg,#1b1031ee,#0e091cee);box-shadow:0 18px 55px #0008,inset 0 1px #ffffff12}
+.lede{color:#c0a8e8}.opt{border-color:#3a275d;border-radius:12px;background:#160e29;transition:border-color .18s,background .18s,transform .18s}.opt:hover{border-color:#a875ff;background:#211239;transform:translateY(-1px)}.opt input{accent-color:#b78aff}.opt-auto{border-color:#513777}
+.btn{border:1px solid #c29aff;border-radius:12px;background:linear-gradient(110deg,#8d4de0,#c18aff);color:#10071d;box-shadow:0 8px 28px #8b4cdd55}.btn:hover,.btn:focus{border-color:#ead7ff;box-shadow:0 0 0 3px #a66bff33,0 8px 30px #8b4cdd77}
+.count{color:#d0aaff}#spin{border-color:#34205b;border-top-color:#c08aff;box-shadow:0 0 24px #9a5cff55}body.done #msg{color:#d1a8ff;text-shadow:0 0 22px #9c5aff88}
+body.log #wrap{padding:16px 20px 30px}body.log #state{color:#eadcff;text-shadow:0 0 20px #a66bff55}
+body.log #out{border:1px solid #54317f;border-radius:12px;background:linear-gradient(145deg,#0c0718,#120b23);color:#e6dcff;box-shadow:inset 0 0 35px #6e35aa18}
+#ramBox{border-bottom:1px solid #56318b;background:#0d071a;color:#c6a0ff}.ok{color:#d0a4ff}.bad{color:#ff85ad}.warn{color:#ffd18a}code{color:#d0a4ff}.byline{color:#76628f}
+""" + "\n")
+
     page = (dest / "index.html").read_text(encoding="utf-8")
     page = page.replace("<title>afterglow</title>", "<title>PlatinumHen</title>")
     page = page.replace('<div id="brand"><b>afterglow</b></div>',
