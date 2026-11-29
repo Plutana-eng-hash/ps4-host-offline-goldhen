@@ -246,3 +246,8 @@ docker compose up -d
 - **Upstream host and assets:** Not covered by this repository's MIT license. Check upstream redistribution rights before publishing an image containing those files.
 
 > Exploit functionality and offline caching are not guaranteed. Use at your own risk.
+
+
+## Android APK (phone as the host)
+
+A sideloadable Android app and GitHub Actions build are available on the [`android-apk` branch](https://github.com/Plutana-eng-hash/ps4-host-offline-goldhen/tree/android-apk). See [ANDROID-APP.md](ANDROID-APP.md) for installation and use. The app serves the packaged 14.00–14.02 host to your PS4 over the same Wi-Fi network; it does not run the exploit on Android.
