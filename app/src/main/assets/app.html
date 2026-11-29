@@ -11,18 +11,20 @@ button{border:0;border-radius:12px;padding:14px 18px;font-size:16px;font-weight:
 a{color:#94d4ff;text-decoration:none}.links{display:grid;gap:12px;margin-top:16px}.links a{display:block;background:#0b1423;border:1px solid #273751;border-radius:12px;padding:14px}
 small{color:#9aabc4;line-height:1.55}.warning{color:#ffcf7b}
 </style></head><body><main>
-<div class="brand">Platinum<span class="accent">Hen</span></div><p class="sub">PS4 offline GoldHEN host · Firmware 5.05–14.02</p>
+<div class="brand">Platinum<span class="accent">Hen</span></div><p class="sub">Offline PS4 host · GoldHEN payload · firmware-aware launch</p>
 <section class="panel"><div class="status"><span id="dot" class="dot"></span><span id="state">Host stopped</span></div>
 <p id="address" class="url">Start the host to show your phone's Wi-Fi address</p>
 <button class="start" onclick="PlatinumHen.start()">Start host</button><button class="stop" onclick="PlatinumHen.stop()">Stop</button>
 <p><small>Keep PlatinumHen open and your phone connected to the same Wi-Fi network as your PS4. The server listens on TCP port 8135.</small></p></section>
 <section class="panel"><b>Open on your PS4 browser</b><div class="links">
-<a href="#" onclick="openHost('/');return false">Firmware selector · all supported pages</a>
-<a href="#" onclick="openHost('/1400/index.html');return false">Firmware 14.00–14.02 · Afterglow (start page)</a>
-<a href="#" onclick="openHost('/1352/index.html');return false">Firmware 13.52 · PSPulse</a>
-</div><p><small>For 14.02, open the Afterglow landing page first. GoldHEN is preselected there; press Start and let its normal launch flow run. Do not open jb.html directly.</small></p></section>
-<section class="panel"><b>Important</b><p><small class="warning">This app hosts the upstream PS4 web exploit files locally; it does not jailbreak the console by itself. Exploit success depends on firmware, browser state and the upstream payloads. Do not update your PS4 firmware to try to make it compatible.</small></p></section>
-<p><small>PlatinumHen packages PSPulse and Afterglow upstream host content. Credits and upstream license notices are retained in the bundled host files.</small></p>
+<a href="#" onclick="openHost('/');return false">Automatic firmware detection · recommended</a>
+<a href="#" onclick="openHost('/afterglow/combined.html?run=1');return false">PS4 14.00–14.02 · Wobkot + Afterglow chain (GoldHEN default)</a>
+<a href="#" onclick="openHost('/afterglow/index.html');return false">Afterglow fallback / choose payload</a>
+<a href="#" onclick="openHost('/primitive-test.html');return false">Safe browser primitive self-test</a>
+<a href="#" onclick="openHost('/diag.html');return false">Host diagnostics</a>
+</div><p><small>For firmware 14.02, start from the automatic selector or the combined chain above. GoldHEN is the default payload. If the combined browser validation fails, use the Afterglow fallback. A kernel attempt requires a full power cycle before another attempt.</small></p></section>
+<section class="panel"><b>Important</b><p><small class="warning">PlatinumHen serves the upstream exploit host and payload files; it cannot guarantee a successful exploit on every console. Exploits can crash or freeze a console. Use only on a console you own, save your work first, and do not update firmware to try to gain compatibility.</small></p></section>
+<p><small>14.02 chain: Wobkot WebKit primitive + Afterglow kernel stage. GoldHEN is selected by default. Upstream credits and licenses are retained in the bundled files.</small></p>
 </main><script>
 function openHost(path){if(PlatinumHen.status()!=="RUNNING"){alert("Start the host first.");return;}location.href="http://"+PlatinumHen.address()+":"+PlatinumHen.port()+path;}
 window.updateHostState=function(){let on=PlatinumHen.status()==="RUNNING";document.getElementById("dot").className="dot"+(on?" on":"");document.getElementById("state").textContent=on?"Host running":"Host stopped";document.getElementById("address").textContent=on?"http://"+PlatinumHen.address()+":"+PlatinumHen.port():"Start the host to show your phone's Wi-Fi address";};
