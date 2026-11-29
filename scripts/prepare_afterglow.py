@@ -98,11 +98,11 @@ def main() -> None:
     # Remove the dormant composite-image/GoldHEN loader implementation too:
     # PlatinumHen is the only permitted payload route in the packaged host.
     removals = (
-        (r"(?ms)^const GH = \\{\\n.*?^\\};\\n", "GH constants"),
-        (r"(?ms)^const GH_STEPS = \\[\\n.*?^\\];\\n", "GH step table"),
-        (r"(?ms)^async function loadEnabler\\([^\\n]*\\) \\{\\n.*?^\\}\\n", "composite loader"),
-        (r"(?ms)^async function loadGoldhen\\([^\\n]*\\) \\{\\n.*?^\\}\\n", "GoldHEN image loader"),
-        (r"(?ms)^async function runPatchSet\\([^\\n]*\\) \\{\\n.*?^\\}\\n", "GoldHEN patch-set loader"),
+        (r"(?ms)^const GH = \{\n.*?^\};\n", "GH constants"),
+        (r"(?ms)^const GH_STEPS = \[\n.*?^\];\n", "GH step table"),
+        (r"(?ms)^async function loadEnabler\([^\n]*\) \{\n.*?^\}\n", "composite loader"),
+        (r"(?ms)^async function loadGoldhen\([^\n]*\) \{\n.*?^\}\n", "GoldHEN image loader"),
+        (r"(?ms)^async function runPatchSet\([^\n]*\) \{\n.*?^\}\n", "GoldHEN patch-set loader"),
     )
     for pattern, label in removals:
         ag, count = re.subn(pattern, "", ag, count=1)
@@ -111,11 +111,11 @@ def main() -> None:
 
     # Remove upstream comments that describe the removed loader path.
     ag = re.sub(
-        r"(?s)/\\*.*?\\*/",
+        r"(?s)/\*.*?\*/",
         lambda match: "" if re.search(r"GoldHEN|goldhen", match.group(), re.I) else match.group(),
         ag,
     )
-    ag = re.sub(r"(?m)^.*(?:GoldHEN|goldhen).*(?:\\n|$)", "", ag, flags=re.I)
+    ag = re.sub(r"(?m)^.*(?:GoldHEN|goldhen).*(?:\n|$)", "", ag, flags=re.I)
     if re.search(r"loadEnabler|loadGoldhen|runPatchSet|GH_STEPS|goldhen", ag, re.I):
         raise SystemExit("GoldHEN loader code remains in the packaged host")
     (dest / "afterglow.js").write_text(ag, encoding="utf-8")
