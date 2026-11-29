@@ -1,0 +1,1 @@
+CI trigger for verifying the stripped PlatinumHen-only browser host.
