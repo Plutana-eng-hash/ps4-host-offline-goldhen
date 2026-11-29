@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Keeps the repository's selected PSPulse color overrides when CI fetches upstream.
+# Applies the PlatinumHen purple/black accent palette to freshly fetched host pages.
 set -eu
 
 host_dir=${1:-www}
@@ -10,8 +10,14 @@ if [ ! -f "$root_selector" ]; then
     exit 1
 fi
 
-find "$host_dir" -type f \( -name '*.html' -o -name '*.css' \) -exec sed -i 's/#a294ff/#94d4ff/g' {} +
+# Normalize the upstream lavender/blue accent variants to PlatinumHen purple.
+find "$host_dir" -type f \( -name '*.html' -o -name '*.css' \) -exec sed -i \
+    -e 's/#a294ff/#b98aff/g' \
+    -e 's/#94d4ff/#b98aff/g' \
+    -e 's/#195bb8/#5422a8/g' {} +
 
-if ! grep -qF -- '--accent-dim: #195bb8;' "$root_selector"; then
-    sed -i '/--accent: #94d4ff;/a\            --accent-dim: #195bb8;' "$root_selector"
+if ! grep -qF -- '--accent-dim: #5422a8;' "$root_selector"; then
+    if grep -qF -- '--accent: #b98aff;' "$root_selector"; then
+        sed -i '/--accent: #b98aff;/a\            --accent-dim: #5422a8;' "$root_selector"
+    fi
 fi
