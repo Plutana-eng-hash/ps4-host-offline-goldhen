@@ -13,8 +13,13 @@ cmp -s "$payload" "$host/PlatinumHen.bin" || { echo "Root and APK payload differ
 [ ! -e "$host/goldhen.bin" ] || { echo "GoldHEN binary must not be packaged" >&2; exit 1; }
 grep -q 'payload=PlatinumHen.bin' "$host/launch.js"
 grep -q 'PlatinumHen.bin' "$host/cache.appcache"
-! grep -q 'mode === "goldhen"' "$host/afterglow.js"
-! grep -q 'value="goldhen"' "$host/index.html"
+for source in index.html launch.js jb.js ps4_offsets.js afterglow.js; do
+  if grep -qi 'goldhen' "$host/$source"; then
+    echo "Unexpected GoldHEN reference in $source" >&2
+    exit 1
+  fi
+done
+! grep -q 'loadEnabler\|loadGoldhen\|runPatchSet' "$host/afterglow.js"
 first=$(od -An -t x1 -N1 "$payload" | tr -d ' \n')
 [ "$first" = "e9" ] || { echo "Payload does not have the expected raw-payload entry byte" >&2; exit 1; }
 echo "PlatinumHen checks passed: $actual"
