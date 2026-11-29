@@ -3,7 +3,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 payload="$root/PlatinumHen.bin"
 host="$root/app/src/main/assets/www/afterglow"
-expected="6417a84a72f9c7988f0e33b3ae190542"
+expected="e7df7fb94e58a1b4a4a5e7dda4f190e1"
 
 [ -s "$payload" ] || { echo "Missing root PlatinumHen.bin" >&2; exit 1; }
 actual=$(md5sum "$payload" | awk '{print $1}')
