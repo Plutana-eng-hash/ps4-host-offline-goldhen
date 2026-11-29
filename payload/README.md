@@ -1,30 +1,21 @@
-# PlatinumHen payload source
+# PlatinumHen payload status
 
-This directory is the independent PlatinumHen implementation area. It does
-not import, wrap, rename, or link GoldHEN.
+## Current binary
 
-## Current state
+The APK workflow stages a root-level `PlatinumHen.bin` from the patched PS4HEN payload distributed by the Afterglow host project. Its MD5 is pinned to:
 
-- `PlatinumHen.c` defines a small, namespaced status interface for the
-  eventual payload and host tooling.
-- It is **not** a PS4 kernel payload and must not be distributed as
-  `PlatinumHen.bin`.
-- No firmware exploit, kernel privilege escalation, kernel patch set, PS4
-  payload entry point, or PS4 runtime validation is present yet.
+```
+6417a84a72f9c7988f0e33b3ae190542
+```
 
-## Required implementation before a real .bin can be produced
+This is a **PS4HEN-derived baseline**, not GoldHEN. It is not an original payload authored from scratch in this repository. The workflow refuses to package a different binary and the Android host only selects `PlatinumHen.bin`.
 
-1. Select and document exact supported PS4 firmware revisions.
-2. Implement or integrate a legally usable WebKit/userland exploit path for
-   those revisions.
-3. Implement the matching kernel exploit and firmware-specific kernel
-   patches.
-4. Add the PS4 payload ABI entry point, memory/layout requirements, and
-   syscall/import handling.
-5. Implement HEN services: homebrew execution, package installation support,
-   plugin loading, and safe lifecycle/cleanup.
-6. Cross-compile with the matching PS4 toolchain, validate the payload
-   container/ABI, and test on each claimed firmware.
+## Firmware 14.02
 
-The Android host must serve the resulting independently built
-`PlatinumHen.bin` verbatim. It must never substitute a GoldHEN payload.
+The Afterglow kernel exploit includes a 14.02 stage. That proves only the kernel stage is available; it does not prove that this PS4HEN-derived payload completes successfully on a retail 14.02 console. Hardware validation is still required before calling PlatinumHen fully working on 14.02.
+
+## Original implementation
+
+`PlatinumHen.c` remains an independent status-interface scaffold for future original work. It is not compiled into the current `PlatinumHen.bin`. Do not replace the verified payload with this scaffold or an arbitrary ELF.
+
+A real original HEN still needs its own firmware-specific payload implementation, kernel patch integration, and PS4 hardware testing.
