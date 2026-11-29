@@ -128,6 +128,7 @@ public class MainActivity extends Activity {
         String headers = "HTTP/1.1 " + code + " " + reason + "\r\n" +
                 "Content-Type: " + type + "; charset=utf-8\r\n" +
                 "Content-Length: " + body.length + "\r\n" +
+                "Cache-Control: " + (type.startsWith("image/") ? "public, max-age=604800" : "no-cache, must-revalidate") + "\r\n" +
                 "Connection: close\r\n" +
                 "X-Content-Type-Options: nosniff\r\n\r\n";
         out.write(headers.getBytes(StandardCharsets.UTF_8));
@@ -138,18 +139,20 @@ public class MainActivity extends Activity {
     private String mime(String path) {
         String p = path.toLowerCase(Locale.ROOT);
         if (p.endsWith(".html") || p.endsWith(".htm")) return "text/html";
-        if (p.endsWith(".js")) return "application/javascript";
+        if (p.endsWith(".js")) return "text/javascript";
         if (p.endsWith(".css")) return "text/css";
         if (p.endsWith(".json")) return "application/json";
-        if (p.endsWith(".manifest")) return "text/cache-manifest";
+        if (p.endsWith(".manifest") || p.endsWith(".appcache")) return "text/cache-manifest";
         if (p.endsWith(".wasm")) return "application/wasm";
         if (p.endsWith(".svg")) return "image/svg+xml";
         if (p.endsWith(".png")) return "image/png";
         if (p.endsWith(".jpg") || p.endsWith(".jpeg")) return "image/jpeg";
+        if (p.endsWith(".webp")) return "image/webp";
         if (p.endsWith(".gif")) return "image/gif";
         if (p.endsWith(".ico")) return "image/x-icon";
         if (p.endsWith(".bin") || p.endsWith(".elf")) return "application/octet-stream";
         if (p.endsWith(".txt")) return "text/plain";
+        if (p.endsWith(".woff2")) return "font/woff2";
         return "application/octet-stream";
     }
 
