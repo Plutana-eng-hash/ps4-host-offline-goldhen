@@ -8,7 +8,7 @@ The APK workflow stages a root-level `PlatinumHen.bin` from the patched PS4HEN p
 e7df7fb94e58a1b4a4a5e7dda4f190e1
 ```
 
-This is a **PS4HEN-derived baseline**, not GoldHEN. It is not an original payload authored from scratch in this repository. The workflow refuses to package a different binary and the Android host only selects `PlatinumHen.bin`.
+This is a **PS4HEN-derived baseline**. It is not an original payload authored from scratch in this repository. The workflow refuses to package a different binary and the Android host only selects `PlatinumHen.bin`.
 
 ## Firmware 14.02
 
