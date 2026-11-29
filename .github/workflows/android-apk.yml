@@ -2,7 +2,7 @@ name: Build PlatinumHen APK
 
 on:
   push:
-    branches: [ "main", "platinumhen/android-app" ]
+    branches: [ "main", "platinumhen/android-app", "platinumhen/fix-1402" ]
   workflow_dispatch:
 
 permissions:
@@ -15,29 +15,33 @@ jobs:
       - name: Checkout PlatinumHen
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java and validation tools
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Set up Python and Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Fetch upstream PS4 host files
+      - name: Fetch maintained PS4 exploit host
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p app/src/main/assets/www
-          git clone --depth 1 https://github.com/psx8/psx8.github.io.git app/src/main/assets/www
-          rm -rf app/src/main/assets/www/1400
-          git clone --depth 1 https://github.com/well0nez/afterglow-web.git app/src/main/assets/www/1400
-          sh scripts/customize-afterglow-1400.sh app/src/main/assets/www/1400
-          sh scripts/prepare-afterglow-1400.sh app/src/main/assets/www
-          sh scripts/apply-pspulse-color-overrides.sh app/src/main/assets/www
-          rm -rf app/src/main/assets/www/.git app/src/main/assets/www/1400/.git
+          git clone --depth 1 https://github.com/odiecay/pwn.git app/src/main/assets/www
+          rm -rf app/src/main/assets/www/.git
+          python app/src/main/assets/www/tools/check.py
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
