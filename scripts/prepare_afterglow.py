@@ -85,7 +85,7 @@ def main() -> None:
       : await loadPayload(want || "hen.bin");
   }'''
     new = '''  const want = (ctx.params && ctx.params.get("payload"));
-  if (want !== "") {
+  if (want) {
     if (want !== "PlatinumHen.bin") {
       return failOut("[payload] refusing anything except PlatinumHen.bin");
     }
