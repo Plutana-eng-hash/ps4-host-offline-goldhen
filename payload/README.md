@@ -5,7 +5,7 @@
 The APK workflow stages a root-level `PlatinumHen.bin` from the patched PS4HEN payload distributed by the Afterglow host project. Its MD5 is pinned to:
 
 ```
-6417a84a72f9c7988f0e33b3ae190542
+e7df7fb94e58a1b4a4a5e7dda4f190e1
 ```
 
 This is a **PS4HEN-derived baseline**, not GoldHEN. It is not an original payload authored from scratch in this repository. The workflow refuses to package a different binary and the Android host only selects `PlatinumHen.bin`.
