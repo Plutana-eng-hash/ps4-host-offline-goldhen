@@ -75,7 +75,17 @@ def main() -> None:
                             'return radio ? radio.value : "hen";')
     (dest / "launch.js").write_text(launch, encoding="utf-8")
 
-    # This build only accepts the raw PS4HEN payload; no GoldHEN loader path.
+    jb = (dest / "jb.js").read_text(encoding="utf-8")
+    jb = jb.replace("hen.bin|goldhen.bin (per ?mode)", "PlatinumHen.bin")
+    (dest / "jb.js").write_text(jb, encoding="utf-8")
+
+    offsets = (dest / "ps4_offsets.js").read_text(encoding="utf-8")
+    offsets = offsets.replace('payload: "goldhen.bin"', 'payload: "PlatinumHen.bin"')
+    offsets = offsets.replace("patched-GoldHEN KP'd 2/2", "PS4HEN baseline")
+    offsets = offsets.replace("payload=hen.bin|goldhen.bin", "payload=PlatinumHen.bin")
+    (dest / "ps4_offsets.js").write_text(offsets, encoding="utf-8")
+
+    # This build only accepts the raw PS4HEN payload; no other loader path.
     ag = (dest / "afterglow.js").read_text(encoding="utf-8")
     old = '''  const want = (ctx.params && ctx.params.get("payload"));
   const mode = (ctx.params && ctx.params.get("mode")) || "";
