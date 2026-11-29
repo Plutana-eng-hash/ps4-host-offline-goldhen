@@ -30,7 +30,8 @@ jobs:
       - name: Fetch upstream PS4 host files
         run: |
           git clone --depth 1 https://github.com/psx8/psx8.github.io.git www
-          git clone --depth 1 https://github.com/well0nez/afterglow-web.git www/1400
+          git clone --depth 1 https://github.com/well0nez/afterglow-web.git /tmp/afterglow-web
+          mv /tmp/afterglow-web www/1400
           sh scripts/customize-afterglow-1400.sh "$PWD/www/1400"
           sh scripts/prepare-afterglow-1400.sh "$PWD/www"
           sh scripts/apply-pspulse-color-overrides.sh "$PWD/www"
