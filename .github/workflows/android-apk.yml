@@ -70,6 +70,19 @@ jobs:
       - name: Name APK PlatinumHen
         run: cp app/build/outputs/apk/debug/app-debug.apk PlatinumHen.apk
 
+      - name: Verify APK embeds and serves the exact PlatinumHen.bin
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          embedded=/tmp/PlatinumHen.from-apk.bin
+          unzip -p "$apk" assets/www/afterglow/PlatinumHen.bin > "$embedded"
+          cmp -s PlatinumHen.bin "$embedded"
+          sha256sum PlatinumHen.bin "$embedded"
+          unzip -l "$apk" | grep -q 'assets/www/afterglow/PlatinumHen.bin'
+          ! unzip -l "$apk" | grep -qi 'goldhen.bin'
+          echo "APK embeds the exact root PlatinumHen.bin at the URL served by the Android host."
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
