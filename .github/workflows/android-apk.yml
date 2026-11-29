@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -17,33 +17,48 @@ jobs:
       - name: Checkout PlatinumHen
         uses: actions/checkout@v4
 
-      - name: Set up Java and validation tools
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Python and Node
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
 
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
 
-      - name: Fetch maintained PS4 exploit host
+      - name: Fetch and verify the 14.02 Afterglow host and PS4HEN payload
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p app/src/main/assets/www
-          git clone --depth 1 https://github.com/odiecay/pwn.git app/src/main/assets/www
-          rm -rf app/src/main/assets/www/.git
-          python app/src/main/assets/www/tools/check.py
+          git clone --depth 1 https://github.com/well0nez/afterglow-web.git /tmp/afterglow
+          python scripts/prepare_afterglow.py /tmp/afterglow app/src/main/assets/www "$GITHUB_WORKSPACE"
+          test -s PlatinumHen.bin
+          test -s app/src/main/assets/www/afterglow/PlatinumHen.bin
+          test ! -e app/src/main/assets/www/afterglow/goldhen.bin
+          grep -q 'payload=PlatinumHen.bin' app/src/main/assets/www/afterglow/launch.js
+          grep -q 'PlatinumHen.bin' app/src/main/assets/www/afterglow/cache.appcache
+
+      - name: Commit the verified root PlatinumHen.bin
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PlatinumHen.bin
+          if ! git diff --cached --quiet; then
+            git commit -m "Add verified PlatinumHen PS4HEN payload"
+            git push
+          else
+            echo "PlatinumHen.bin is already current"
+          fi
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
