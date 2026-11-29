@@ -1,0 +1,6 @@
+{
+  "name": "PlatinumHen Plugin Directory",
+  "schemaVersion": 1,
+  "plugins": [],
+  "note": "No plugins are bundled in this development build. Add only reviewed modules with explicit firmware compatibility and integrity metadata."
+}
