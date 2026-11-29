@@ -7,7 +7,7 @@ import shutil
 import sys
 from pathlib import Path
 
-EXPECTED_MD5 = "6417a84a72f9c7988f0e33b3ae190542"
+EXPECTED_MD5 = "e7df7fb94e58a1b4a4a5e7dda4f190e1"
 SOURCE_FILES = (
     "index.html", "jb.html", "style.css", "launch.js", "meme.png",
     "jb.js", "core.js", "mem.js", "int64.js", "ps4_offsets.js",
