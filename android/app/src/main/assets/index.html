@@ -1,39 +1,32 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#090711"><title>PlatinumHen</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#090711"><title>PlatinumHen</title>
 <style>
-:root{color-scheme:dark;--bg:#090711;--panel:#151020;--panel2:#1d1530;--purple:#b98aff;--purple2:#783bd2;--muted:#aaa0bb;--line:#34264b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#482276 0,transparent 45%),var(--bg);color:#f7f2ff;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}
-main{max-width:760px;margin:auto;padding:24px 18px 48px}.brand{display:flex;align-items:center;gap:13px;margin:8px 0 26px}.mark{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#d4b2ff,#6f31c8);display:grid;place-items:center;color:#160b25;font-weight:900;font-size:27px;box-shadow:0 8px 32px #8b4be655}.brand h1{font-size:23px;letter-spacing:.5px;margin:0}.brand p{margin:3px 0;color:var(--muted);font-size:12px;letter-spacing:1.7px}
-.hero{border:1px solid #68449a;background:linear-gradient(135deg,#27173d,#130f1d 70%);padding:23px;border-radius:22px;box-shadow:0 18px 50px #0007}.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:27px;margin:8px 0}.hero p{color:#c9bfd6;line-height:1.5;margin:0}.pill{display:inline-block;margin-top:17px;padding:7px 11px;border:1px solid #65428c;border-radius:99px;color:#d9c1ff;font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.tile strong{display:block;margin:7px 0 4px}.tile span{color:var(--muted);font-size:12px}.tile .ico{font-size:22px;color:var(--purple)}
-.panel{margin-top:14px}.panel h3{margin:0 0 12px;font-size:16px}.field{display:flex;gap:8px;flex-wrap:wrap}input{min-width:0;flex:1;background:#0c0912;border:1px solid #4a3765;border-radius:11px;color:white;padding:13px;font-size:14px;outline:none}input:focus{border-color:var(--purple)}button{border:0;border-radius:11px;background:linear-gradient(135deg,#bd92ff,#793ed1);color:#170d24;font-weight:800;padding:12px 15px;font-size:13px}button.secondary{background:#2a2038;color:#e9dfff;border:1px solid #514069}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:12px;color:#d6c3ed;margin-top:10px;min-height:18px}a{color:var(--purple)}footer{color:#746b80;font-size:11px;text-align:center;margin:26px 0}
+:root{color-scheme:dark;--bg:#090711;--panel:#171020;--panel2:#21162e;--purple:#c49aff;--line:#49315f;--muted:#b8acc8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#482276 0,transparent 45%),var(--bg);color:#f7f2ff;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}main{max-width:760px;margin:auto;padding:24px 18px 48px}.brand{display:flex;align-items:center;gap:13px;margin:8px 0 25px}.mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#d8baff,#7134c7);display:grid;place-items:center;color:#170c24;font-weight:900;font-size:28px;box-shadow:0 8px 32px #8b4be655}.brand h1{font-size:23px;letter-spacing:1px;margin:0}.brand p{margin:3px 0;color:var(--muted);font-size:11px;letter-spacing:1.8px}
+.hero{border:1px solid #68449a;background:linear-gradient(135deg,#2b1942,#130f1d 70%);padding:22px;border-radius:22px;box-shadow:0 18px 50px #0007}.eyebrow{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:27px;margin:8px 0}.hero p{color:#c9bfd6;line-height:1.5;margin:0}.pill{display:inline-block;margin-top:16px;padding:7px 11px;border:1px solid #65428c;border-radius:99px;color:#dfcaff;font-size:10px;letter-spacing:.7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.tile strong{display:block;margin:7px 0 4px}.tile span{color:var(--muted);font-size:12px}.tile .ico{font-size:22px;color:var(--purple)}
+.panel{margin-top:14px}.panel h3{margin:0 0 10px;font-size:16px}.field{display:flex;gap:8px;flex-wrap:wrap}input{min-width:0;width:100%;background:#0c0912;border:1px solid #4a3765;border-radius:11px;color:white;padding:13px;font-size:14px;outline:none}button{border:0;border-radius:11px;background:linear-gradient(135deg,#c9a5ff,#8344d4);color:#170d24;font-weight:800;padding:12px 15px;font-size:13px}button.secondary{background:#2a2038;color:#e9dfff;border:1px solid #514069}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);line-height:1.55}.status{font-size:12px;color:#e0cef7;margin-top:10px;min-height:18px}.ok{color:#a7efc2}footer{color:#746b80;font-size:11px;text-align:center;margin:26px 0}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.hero h2{font-size:23px}}
-</style>
-</head>
-<body><main>
-<header class="brand"><div class="mark">P</div><div><h1>PLATINUMHEN</h1><p>PS4 HOST COMPANION</p></div></header>
-<section class="hero"><div class="eyebrow">PURPLE EDITION · 1.0.0</div><h2>Your console toolkit.</h2><p>Configure your self-hosted PS4 firmware page and keep your host shortcuts in one place.</p><span class="pill">ANDROID COMPANION · NOT A CONSOLE PAYLOAD</span></section>
+</style></head><body><main>
+<header class="brand"><div class="mark">P</div><div><h1>PLATINUMHEN</h1><p>PS4 HOST · ANDROID EDITION</p></div></header>
+<section class="hero"><div class="eyebrow">ORIGINAL LOADER FRAMEWORK · DEV BUILD</div><h2>Your phone is the host.</h2><p>PlatinumHen starts a local web server on this phone so your PS4 browser can open the host directly over Wi-Fi.</p><span class="pill">PURPLE / BLACK · FIRMWARE ROUTE 14.00–14.02</span></section>
 <section class="grid">
-<div class="tile"><div class="ico">⌁</div><strong>Host launcher</strong><span>Open your local PS4 exploit-host page.</span></div>
-<div class="tile"><div class="ico">◇</div><strong>Plugin shortcut</strong><span>Open a plugin manager URL you provide.</span></div>
-<div class="tile"><div class="ico">▣</div><strong>Firmware target</strong><span>Preset route for PS4 firmware 14.00–14.02.</span></div>
-<div class="tile"><div class="ico">⚙</div><strong>Local settings</strong><span>Saved on this Android device.</span></div>
+<div class="tile"><div class="ico">◉</div><strong>Built-in host server</strong><span>Serves the PS4 host page from this APK.</span></div>
+<div class="tile"><div class="ico">◇</div><strong>Loader framework</strong><span>Firmware route and module status checks.</span></div>
+<div class="tile"><div class="ico">▣</div><strong>Payload manager</strong><span>Reserved slot for verified PS4 payloads.</span></div>
+<div class="tile"><div class="ico">⚙</div><strong>Plugin directory</strong><span>Local plugin manifest and integration UI.</span></div>
 </section>
-<section class="panel"><h3>PS4 host address</h3><p class="note">Enter the LAN address of the computer or server running your host, including port 8135.</p><div class="field"><input id="host" type="url" placeholder="http://192.168.1.20:8135" autocomplete="url"></div><div class="actions"><button onclick="openHost('/')">Open host home</button><button class="secondary" onclick="openHost('/1400/index.html')">FW 14.02 page</button></div><div id="hostStatus" class="status" role="status"></div></section>
-<section class="panel"><h3>Plugin manager shortcut</h3><p class="note">Optional: paste the address of a plugin manager already running on your network. This app does not install or load PS4 plugins itself.</p><div class="field"><input id="plugins" type="url" placeholder="http://192.168.1.20:PORT"></div><div class="actions"><button onclick="savePlugins()">Save shortcut</button><button class="secondary" onclick="openPlugins()">Open manager</button></div><div id="pluginStatus" class="status" role="status"></div></section>
-<section class="panel"><h3>About PlatinumHen</h3><p class="note">This APK is an Android companion and offline dashboard. The PS4 host it opens still uses the payloads supplied by its upstream host project. It does not replace GoldHEN, jailbreak firmware, alter the PS4 XMB, or contain a firmware 14.02 kernel exploit.</p></section>
-<footer>PLATINUMHEN · PURPLE / BLACK · COMMUNITY COMPANION</footer>
-</main>
-<script>
+<section class="panel"><h3><span class="ok">●</span> Local host address</h3><p class="note">Keep this app open and connect your PS4 and phone to the same Wi-Fi network. Enter this address in the PS4 browser.</p><div class="field"><input id="hostUrl" readonly value="Starting server…"></div><div class="actions"><button onclick="openHost('/')">Open host page</button><button class="secondary" onclick="openHost('/1400/index.html')">FW 14.02 loader</button><button class="secondary" onclick="refreshStatus()">Refresh address</button></div><div id="hostStatus" class="status" role="status">Starting local server on port 8135…</div></section>
+<section class="panel"><h3>Plugin manager shortcut</h3><p class="note">Optional external manager URL. The local plugin directory is available from the PS4 host page.</p><div class="field"><input id="plugins" type="url" placeholder="http://192.168.1.20:PORT"></div><div class="actions"><button onclick="savePlugins()">Save shortcut</button><button class="secondary" onclick="openPlugins()">Open manager</button></div><div id="pluginStatus" class="status" role="status"></div></section>
+<section class="panel"><h3>Payload status</h3><p class="note">The Android host and loader shell are original. A working PS4 jailbreak still requires a verified firmware 14.02 kernel exploit and a compatible console-side HEN payload. Neither is included in this development build; the loader will not falsely report a jailbreak or run an unrelated binary.</p></section>
+<footer>PLATINUMHEN · LOCAL NETWORK HOST · 0.2.0-DEV</footer>
+</main><script>
 const $=id=>document.getElementById(id);
-const clean=value=>{try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.origin:null}catch(_){return null}};
-$('host').value=localStorage.getItem('ph_host')||'';
+function refreshStatus(){try{const url=NativeHost.getHostUrl();$('hostUrl').value=url;$('hostStatus').textContent='Server: '+NativeHost.getHostStatus()+' · Port 8135';$('hostStatus').className='status '+(NativeHost.getHostStatus()==='RUNNING'?'ok':'')}catch(e){$('hostUrl').value='Native host bridge unavailable';$('hostStatus').textContent='This screen must run inside the PlatinumHen Android app.'}}
+function openHost(path){refreshStatus();const url=$('hostUrl').value;if(url.startsWith('http://'))location.href=url+path}
 $('plugins').value=localStorage.getItem('ph_plugins')||'';
-function hostBase(){const value=clean($('host').value.trim());if(!value){$('hostStatus').textContent='Enter a valid http:// or https:// host address first.';return null}localStorage.setItem('ph_host',value);return value}
-function openHost(path){const base=hostBase();if(base){$('hostStatus').textContent='Opening '+base+path;location.href=base+path}}
-function savePlugins(){const value=clean($('plugins').value.trim());if(!value){$('pluginStatus').textContent='Enter a valid plugin manager URL.';return}localStorage.setItem('ph_plugins',value);$('pluginStatus').textContent='Shortcut saved on this device.'}
+function clean(value){try{const u=new URL(value);return /^https?:$/.test(u.protocol)?u.origin:null}catch(e){return null}}
+function savePlugins(){const value=clean($('plugins').value.trim());if(!value){$('pluginStatus').textContent='Enter a valid http:// or https:// URL.';return}localStorage.setItem('ph_plugins',value);$('pluginStatus').textContent='Shortcut saved on this phone.'}
 function openPlugins(){const value=clean($('plugins').value.trim())||localStorage.getItem('ph_plugins');if(!value){$('pluginStatus').textContent='Save a plugin manager URL first.';return}location.href=value}
+refreshStatus();setInterval(refreshStatus,4000);
 </script></body></html>
