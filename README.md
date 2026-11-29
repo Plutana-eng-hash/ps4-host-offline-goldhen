@@ -18,7 +18,7 @@ The Afterglow kernel stage has a 14.02 firmware table. The current PS4HEN-derive
 The GitHub Actions workflow `.github/workflows/android-apk.yml`:
 
 1. Fetches the Afterglow host.
-2. Verifies the upstream PS4HEN payload against its pinned MD5.
+2. Verifies the pinned Afterglow PS4HEN payload (revision `587c00a564c4765b78ab413e400a392efdd9a780`, MD5 `e7df7fb94e58a1b4a4a5e7dda4f190e1`).
 3. Copies it to root-level `PlatinumHen.bin`.
 4. Prepares a PlatinumHen-only host in `app/src/main/assets/www/afterglow`.
 5. Builds and uploads `PlatinumHen.apk`.
