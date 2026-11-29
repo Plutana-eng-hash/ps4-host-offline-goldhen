@@ -5,9 +5,9 @@ PlatinumHen is an Android-hosted PS4 homebrew-enabler launcher. The Android app 
 ## What is in this build
 
 - `PlatinumHen.bin` is staged at the repository root by the APK workflow.
-- The current binary is a verified, patched **PS4HEN** baseline obtained from the Afterglow project. It is **not GoldHEN** and is not an original payload written from scratch for this repository.
+- The current binary is a verified, patched **PS4HEN** baseline obtained from the Afterglow project. It is not an original payload written from scratch for this repository.
 - The bundled browser chain uses the Afterglow kernel stage, which documents a firmware 14.02 path.
-- The app and host page expose only `PlatinumHen.bin`; the build script rejects an unexpected payload hash and does not package a GoldHEN binary.
+- The app and host page expose only `PlatinumHen.bin`; the build script rejects an unexpected payload hash and does not package an alternate HEN payload.
 
 ## Firmware 14.02 status
 
