@@ -2,7 +2,7 @@ name: Build PlatinumHen APK
 
 on:
   push:
-    branches: [ "main", "platinumhen/android-app", "platinumhen/fix-1402" ]
+    branches: [ "main", "platinumhen/android-app", "platinumhen/fix-1402", "platinumhen/ci-verify-v2" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
