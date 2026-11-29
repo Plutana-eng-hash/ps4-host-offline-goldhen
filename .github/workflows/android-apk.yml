@@ -3,6 +3,8 @@ name: Build PlatinumHen APK
 on:
   push:
     branches: [ "main", "platinumhen/android-app", "platinumhen/fix-1402" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
