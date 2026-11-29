@@ -1,0 +1,53 @@
+name: Build PlatinumHen APK
+
+on:
+  push:
+    branches: [ "main", "platinumhen/android-app" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PlatinumHen
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Fetch upstream PS4 host files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/src/main/assets/www
+          git clone --depth 1 https://github.com/psx8/psx8.github.io.git app/src/main/assets/www
+          git clone --depth 1 https://github.com/well0nez/afterglow-web.git app/src/main/assets/www/1400
+          sh scripts/customize-afterglow-1400.sh app/src/main/assets/www/1400
+          sh scripts/prepare-afterglow-1400.sh app/src/main/assets/www
+          sh scripts/apply-pspulse-color-overrides.sh app/src/main/assets/www
+          rm -rf app/src/main/assets/www/.git app/src/main/assets/www/1400/.git
+
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Name APK PlatinumHen
+        run: cp app/build/outputs/apk/debug/app-debug.apk PlatinumHen.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PlatinumHen-APK
+          path: PlatinumHen.apk
+          if-no-files-found: error
+          retention-days: 30
