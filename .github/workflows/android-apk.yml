@@ -37,7 +37,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git clone --depth 1 https://github.com/well0nez/afterglow-web.git /tmp/afterglow
+          git init /tmp/afterglow
+          git -C /tmp/afterglow remote add origin https://github.com/well0nez/afterglow-web.git
+          git -C /tmp/afterglow fetch --depth 1 origin 587c00a564c4765b78ab413e400a392efdd9a780
+          git -C /tmp/afterglow checkout --detach FETCH_HEAD
           python scripts/prepare_afterglow.py /tmp/afterglow app/src/main/assets/www "$GITHUB_WORKSPACE"
           test -s PlatinumHen.bin
           test -s app/src/main/assets/www/afterglow/PlatinumHen.bin
