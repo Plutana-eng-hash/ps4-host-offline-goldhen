@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.platinumhen.host'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.platinumhen.host'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
