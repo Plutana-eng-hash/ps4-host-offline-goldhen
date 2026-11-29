@@ -32,6 +32,7 @@ jobs:
           set -euo pipefail
           mkdir -p app/src/main/assets/www
           git clone --depth 1 https://github.com/psx8/psx8.github.io.git app/src/main/assets/www
+          rm -rf app/src/main/assets/www/1400
           git clone --depth 1 https://github.com/well0nez/afterglow-web.git app/src/main/assets/www/1400
           sh scripts/customize-afterglow-1400.sh app/src/main/assets/www/1400
           sh scripts/prepare-afterglow-1400.sh app/src/main/assets/www
