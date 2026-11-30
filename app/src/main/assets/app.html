@@ -40,6 +40,6 @@ body{background:radial-gradient(ellipse at 50% -22%,#241039 0%,#0b0711 38%,#0402
 <footer>PLATINUMHEN · LOCAL HOST · PORT 8135</footer></main><script>
 function ps4Url(){return "http://"+PlatinumHen.address()+":"+PlatinumHen.port()+"/afterglow/index.html";}
 function openHost(path){if(PlatinumHen.status()!=="RUNNING"){alert("Start the host first.");return;}location.href="http://"+PlatinumHen.address()+":"+PlatinumHen.port()+path;}
-window.updateHostState=function(){let on=PlatinumHen.status()==="RUNNING";document.getElementById("dot").className="dot"+(on?" on":"");document.getElementById("state").textContent=on?"Host running":"Host stopped";document.getElementById("pill").textContent=on?"ONLINE":"OFFLINE";document.getElementById("address").textContent=on?"http://"+PlatinumHen.address()+":"+PlatinumHen.port():"Start the host to show your phone's Wi-Fi address";};
+window.updateHostState=function(){let on=PlatinumHen.status()==="RUNNING";document.getElementById("dot").className="dot"+(on?" on":"");document.getElementById("state").textContent=on?"Host running":"Host stopped";document.getElementById("pill").textContent=on?"ONLINE":"OFFLINE";document.getElementById("address").textContent=on?ps4Url():"Start the host to generate your PS4 browser address";};
 setInterval(window.updateHostState,1000);window.updateHostState();
 </script></body></html>
