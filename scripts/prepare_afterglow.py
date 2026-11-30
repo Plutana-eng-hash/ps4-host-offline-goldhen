@@ -185,6 +185,22 @@ body.log #out{border:1px solid #54317f;border-radius:12px;background:linear-grad
         raise SystemExit("Could not find the expected APM failure-reporting block")
     ag = ag.replace(old_apm, new_apm, 1)
 
+    # Only print the requested success banner after loadPayload() confirms
+    # that its pthread was actually started. A merely completed kernel stage
+    # must never be reported as a loaded PlatinumHen payload.
+    old_done = '''  say("done -- jailbroken, rwx open, syscall 11 is a kexec gate"
+      + (iface.payload ? ", enabler running" : ""));
+  return iface;'''
+    new_done = '''  if (iface.payload) {
+    say("PlatinumHen Loaded! V1");
+  } else {
+    say("PlatinumHen payload did not start -- no success reported");
+  }
+  return iface;'''
+    if old_done not in ag:
+        raise SystemExit("Could not find the expected payload completion message")
+    ag = ag.replace(old_done, new_done, 1)
+
     (dest / "afterglow.js").write_text(ag, encoding="utf-8")
 
     files = [*SOURCE_FILES, "PlatinumHen.bin"]
