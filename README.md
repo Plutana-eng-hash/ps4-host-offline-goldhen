@@ -5,30 +5,34 @@ PlatinumHen is an Android-hosted PS4 homebrew-enabler launcher. The Android app 
 ## What is in this build
 
 - `PlatinumHen.bin` is staged at the repository root by the APK workflow.
-- The current binary is a verified, patched **PS4HEN** baseline obtained from the Afterglow project. It is not an original payload written from scratch for this repository.
-- The bundled browser chain uses the Afterglow kernel stage, which documents a firmware 14.02 path.
-- The app and host page expose only `PlatinumHen.bin`; the build script rejects an unexpected payload hash and does not package an alternate HEN payload.
+- The binary is the latest published, patched **PS4HEN** payload from the Afterglow project's `hen.bin` at build time. It is not an original payload written from scratch in this repository.
+- Every APK build resolves the current `main` commit of `well0nez/afterglow-web`, checks the payload against the patched and unpatched hashes documented by that upstream revision, and embeds that exact binary.
+- The build records the upstream commit, MD5, and SHA-256 in `PlatinumHen-build-info.txt` and in the APK's `assets/www/afterglow/build-info.txt`.
+- The APK verification step compares the packaged binary byte-for-byte with the root `PlatinumHen.bin`. The host exposes only `PlatinumHen.bin`; it does not package a GoldHEN binary.
 
-## Firmware 14.02 status
+## Firmware 14.02 and crash status
 
-The Afterglow kernel stage has a 14.02 firmware table. The current PS4HEN-derived payload has a known patched build, but its successful execution on a 14.02 retail console has **not been independently hardware-verified in this repository**. A successful kernel stage does not by itself prove that the HEN payload completed. Do not treat this build as a confirmed 14.02 jailbreak until that final payload test succeeds.
+The upstream Afterglow project documents a patched PS4HEN payload. Its README explains that the unpatched PS4HEN payload used a wrong `sceSblPfsSetKeys` address on firmware 14.00, which caused app launches to freeze the console. The upstream patched binary corrects that address. This is a concrete fix for that known freeze, not proof that every PS4 model/firmware combination is crash-free.
+
+The Afterglow kernel stage includes a 14.02 path, but a successful kernel stage and a successful `pthread_create` do not by themselves prove that every HEN feature works. Retail-console hardware validation is still required before claiming a fully stable 14.02 release. Back up saves and cold-boot between failed exploit attempts.
 
 ## Build
 
 The GitHub Actions workflow `.github/workflows/android-apk.yml`:
 
-1. Fetches the Afterglow host.
-2. Verifies the pinned Afterglow PS4HEN payload (revision `587c00a564c4765b78ab413e400a392efdd9a780`, MD5 `e7df7fb94e58a1b4a4a5e7dda4f190e1`).
-3. Copies it to root-level `PlatinumHen.bin`.
-4. Prepares a PlatinumHen-only host in `app/src/main/assets/www/afterglow`.
-5. Builds and uploads `PlatinumHen.apk`.
+1. Fetches the latest `main` commit of `well0nez/afterglow-web` at build time.
+2. Reads that revision's published patched/unpatched `hen.bin` hashes and refuses an unpatched or undocumented payload.
+3. Copies the verified patched PS4HEN payload to root-level `PlatinumHen.bin`.
+4. Records the exact upstream commit and both payload hashes.
+5. Prepares a PlatinumHen-only host in `app/src/main/assets/www/afterglow`.
+6. Builds the APK and verifies that the APK contains the exact root payload and matching provenance metadata.
 
-The workflow commits the verified root-level payload back to `main`. The APK artifact is published in the workflow run.
+The workflow commits the verified root payload and metadata back to the branch on non-PR builds. The APK and payload are uploaded as workflow artifacts.
 
 ## Source layout
 
 - `app/` — Android app and local HTTP server.
-- `scripts/prepare_afterglow.py` — prepares the Afterglow host and PlatinumHen payload.
+- `scripts/prepare_afterglow.py` — fetch preparation, patched-payload verification, and metadata generation.
 - `payload/PlatinumHen.c` — separate source scaffold for future original PlatinumHen work; it is **not** the source used to produce the current binary.
 - `payload/README.md` — payload provenance and implementation status.
 
