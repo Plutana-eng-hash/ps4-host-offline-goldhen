@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090512"><title>PlatinumHen</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#040208"><title>PlatinumHen</title>
 <style>
 :root{color-scheme:dark;--bg:#090512;--line:#49306d;--purple:#b889ff;--text:#f4edff;--muted:#b4a4cc;--green:#8cf0bd}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#51258a 0%,#211039 34%,#090512 76%);color:var(--text);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
@@ -17,15 +17,28 @@ small{display:block;color:var(--muted);line-height:1.65;margin-top:15px}.launch{
 .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #65458b;background:#24143a;color:#d9baff;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}
 .note{border-left:3px solid #b889ff;padding-left:13px;color:#c6b5dd}.warning{color:#ffd18a}footer{text-align:center;color:#796990;font-size:12px;padding:8px}
 @media(max-width:520px){main{padding:24px 15px 36px}.brand{font-size:29px}.panel{padding:18px}}
+
+:root{--bg:#040208;--line:#30203f;--text:#f5efff;--muted:#9588a9}
+html,body{background:#040208!important}
+body{background:radial-gradient(ellipse at 50% -22%,#241039 0%,#0b0711 38%,#040208 78%)!important}
+.mark{background:linear-gradient(145deg,#40205f,#12091d);border-color:#7145a0;box-shadow:0 0 22px #8d4de022}
+.panel{background:linear-gradient(145deg,#100b18f5,#08060cf5);border-color:#30213f;box-shadow:0 18px 50px #000b,inset 0 1px #ffffff08}
+.url{background:#050309;border-color:#3a2850;color:#d4b6ff}
+.start{background:linear-gradient(110deg,#7040a8,#9b6bd0);color:#08040e;box-shadow:0 6px 18px #0009}
+.stop,.launch{background:#0b0811;border-color:#38264c;color:#e8dcf7}
+.pill{background:#100a19;border-color:#493260;color:#c9a8ed}
+.eyebrow{color:#b99ad9}.sub,small{color:#9c91aa}footer{color:#62566f}
+.url{user-select:text;-webkit-user-select:text}
 </style></head><body><main>
 <header><div class="mark">PH</div><div><div class="brand">Platinum<span class="accent">Hen</span></div><p class="sub">PS4 browser host · dark violet edition</p></div></header>
 <section class="panel"><p class="eyebrow">Android host control</p><div class="status"><span id="dot" class="dot"></span><span id="state">Host stopped</span><span id="pill" class="pill">Offline</span></div>
-<p id="address" class="url">Start the host to show your phone's Wi-Fi address</p><div class="actions"><button class="start" onclick="PlatinumHen.start()">▶ Start host</button><button class="stop" onclick="PlatinumHen.stop()">Stop host</button></div>
-<small>Keep PlatinumHen open. Connect the PS4 and this phone to the same Wi-Fi network. The local server listens on port 8135.</small></section>
+<p id="address" class="url">Start the host to generate your PS4 browser address</p><div class="actions"><button class="start" onclick="PlatinumHen.start()">▶ Start host</button><button class="stop" onclick="PlatinumHen.stop()">Stop host</button></div>
+<small>Keep PlatinumHen open. Connect the PS4 and this phone to the same Wi-Fi network. Enter the complete address shown above in the PS4 browser.</small></section>
 <section class="panel"><p class="eyebrow">PS4 browser</p><b>Launch PlatinumHen</b><a class="launch" href="#" onclick="openHost('/afterglow/index.html');return false">Open PS4 loader · firmware 14.02</a>
-<small>The PS4 page uses the matching dark-purple theme and launches the bundled PlatinumHen.bin payload route.</small></section>
+<small>The full URL above is the address to enter on your PS4. The app opens that same loader directly when tapped.</small></section>
 <section class="panel"><p class="eyebrow">Compatibility</p><div class="note warning">The current host includes a firmware 14.02 kernel stage. The bundled payload is a PS4HEN-derived baseline; successful execution on a physical console has not yet been verified. This status is shown honestly rather than claiming a confirmed jailbreak.</div></section>
 <footer>PLATINUMHEN · LOCAL HOST · PORT 8135</footer></main><script>
+function ps4Url(){return "http://"+PlatinumHen.address()+":"+PlatinumHen.port()+"/afterglow/index.html";}
 function openHost(path){if(PlatinumHen.status()!=="RUNNING"){alert("Start the host first.");return;}location.href="http://"+PlatinumHen.address()+":"+PlatinumHen.port()+path;}
 window.updateHostState=function(){let on=PlatinumHen.status()==="RUNNING";document.getElementById("dot").className="dot"+(on?" on":"");document.getElementById("state").textContent=on?"Host running":"Host stopped";document.getElementById("pill").textContent=on?"ONLINE":"OFFLINE";document.getElementById("address").textContent=on?"http://"+PlatinumHen.address()+":"+PlatinumHen.port():"Start the host to show your phone's Wi-Fi address";};
 setInterval(window.updateHostState,1000);window.updateHostState();
