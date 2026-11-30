@@ -44,7 +44,16 @@ jobs:
           git -C /tmp/afterglow fetch --depth 1 origin refs/heads/main
           git -C /tmp/afterglow checkout --detach FETCH_HEAD
           AFTERGLOW_SHA="$(git -C /tmp/afterglow rev-parse HEAD)"
-          echo "Building from Afterglow commit: $AFTERGLOW_SHA"
+          echo "Building host from Afterglow commit: $AFTERGLOW_SHA"
+          # The current Afterglow main/hen.bin does not match its own README's
+          # published patched digest. Do not package that unverified file.
+          # Fetch the separately published patched PS4HEN image, then let the
+          # prepare script verify it against Afterglow's documented MD5.
+          curl --fail --location --retry 3 \
+            https://raw.githubusercontent.com/XL3STER/GoldHen14.00/main/hen.bin \
+            --output /tmp/afterglow/hen.bin
+          echo "Downloaded candidate patched PS4HEN payload:"
+          md5sum /tmp/afterglow/hen.bin
           AFTERGLOW_COMMIT="$AFTERGLOW_SHA" python scripts/prepare_afterglow.py /tmp/afterglow app/src/main/assets/www "$GITHUB_WORKSPACE"
           test -s PlatinumHen.bin
           test -s PlatinumHen-build-info.txt
