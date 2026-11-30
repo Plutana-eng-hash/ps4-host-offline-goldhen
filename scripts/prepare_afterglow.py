@@ -155,6 +155,36 @@ body.log #out{border:1px solid #54317f;border-radius:12px;background:linear-grad
     ag = re.sub(r"(?m)^.*(?:GoldHEN|goldhen).*(?:\n|$)", "", ag, flags=re.I)
     if re.search(r"loadEnabler|loadGoldhen|runPatchSet|GH_STEPS|goldhen", ag, re.I):
         raise SystemExit("GoldHEN loader code remains in the packaged host")
+    # Report the actual APM allocation failure. The upstream condition
+    # previously labelled every pre-spray failure as an exhausted boot,
+    # even when /dev/apm clone-open or a kevent operation was the cause.
+    old_apm = """    if (!found) {
+      if (r === null && shot.sprayed === 0) {
+        say("    no free apm unit left -- this boot is spent, reboot the console.");
+      } else {
+        say("    the spray did not take");
+        STATE.retry = true;
+      }
+      return false;
+    }"""
+    new_apm = """    if (!found) {
+      if (r === null && shot.sprayed === 0) {
+        say("    APM allocation failed before the spray: " + (shot.why || "no reason reported"));
+        if (shot.why && shot.why.indexOf("no apm unit among") === 0) {
+          say("    the APM unit scan found no available unit; fully reboot the PS4 before another attempt.");
+        } else {
+          say("    this is not proof that the boot is spent; check the APM error above before retrying.");
+        }
+      } else {
+        say("    the spray did not take");
+        STATE.retry = true;
+      }
+      return false;
+    }"""
+    if old_apm not in ag:
+        raise SystemExit("Could not find the expected APM failure-reporting block")
+    ag = ag.replace(old_apm, new_apm, 1)
+
     (dest / "afterglow.js").write_text(ag, encoding="utf-8")
 
     files = [*SOURCE_FILES, "PlatinumHen.bin"]
