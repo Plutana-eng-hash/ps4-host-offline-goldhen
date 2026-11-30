@@ -136,6 +136,16 @@ body.log #out{border:1px solid #54317f;border-radius:12px;background:linear-grad
         if count != 1:
             raise SystemExit(f"Could not safely remove {label}")
 
+    # setFirmware() also writes a GoldHEN-only address into GH. The GH
+    # constants are intentionally removed above, so remove that stale write
+    # as well; otherwise the PS4 browser throws "Can't find variable: GH"
+    # before it can continue with the PlatinumHen payload path.
+    ag, count = re.subn(r"(?m)^\s*GH\.rvaKmem\s*=\s*f\.ghKmem;\s*\n", "", ag, count=1)
+    if count != 1:
+        raise SystemExit("Could not remove the stale GoldHEN GH reference from setFirmware()")
+    if re.search(r"\bGH(?:_STEPS)?\b", ag):
+        raise SystemExit("GoldHEN GH symbol reference remains in the PlatinumHen host")
+
     # Remove upstream comments that describe the removed loader path.
     ag = re.sub(
         r"(?s)/\*.*?\*/",
